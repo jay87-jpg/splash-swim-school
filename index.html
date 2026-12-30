@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Splash Lane, a story about a first swim (sample)</title>
+<meta name="description" content="Sample swim school site told as a comic: how a child's first swimming lesson goes, then how to book a trial.">
+<link rel="canonical" href="https://jay87-jpg.github.io/splash-swim-school/">
+<meta property="og:title" content="Splash Lane swim school (sample)">
+<meta property="og:description" content="A short comic about a first swimming lesson. Sample site.">
+<meta name="theme-color" content="#2EC4D6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Splash Lane (sample)","description":"Sample site for a children's swim school. Replace with real details before launch."}</script>
+<style>
+:root{--aqua:#2EC4D6;--sun:#FFD166;--coral:#EF6F6C;--deep:#1D4E89;--white:#FFFFFF;--ink:#14213D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sun);color:var(--ink);font:400 21px/1.45 Fredoka,system-ui,sans-serif;background-image:radial-gradient(rgba(20,33,61,.12) 2px,transparent 2px);background-size:22px 22px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--deep);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--white);padding:10px 16px;z-index:9;border:3px solid var(--ink)}
+.skip:focus{top:12px}
+.book{width:min(1240px,100% - 24px);margin:0 auto;padding:24px 0 60px}
+.cover{background:var(--aqua);border:5px solid var(--ink);border-radius:8px;padding:clamp(24px,5vw,56px);box-shadow:10px 10px 0 var(--ink);position:relative;overflow:hidden}
+.cover .sample{display:inline-block;background:var(--white);border:3px solid var(--ink);padding:2px 12px;font-size:16px;font-weight:600;transform:rotate(-2deg)}
+.cover h1{font-size:clamp(64px,13vw,150px);line-height:.85;margin:20px 0 0;font-weight:700;color:var(--white);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink)}
+.cover .sub{font-size:clamp(24px,3vw,32px);font-weight:600;max-width:22ch;margin:16px 0 0}
+.cover .by{font-size:18px;margin-top:8px}
+.cover svg{position:absolute;right:-20px;bottom:-30px;width:min(46%,380px)}
+.chapter{margin:56px 0 18px;display:flex;align-items:center;gap:14px}
+.chapter h2{font-size:clamp(30px,4vw,42px);margin:0;background:var(--white);border:4px solid var(--ink);padding:4px 18px;transform:rotate(-1deg);box-shadow:5px 5px 0 var(--ink)}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.panel{border:5px solid var(--ink);background:var(--white);border-radius:6px;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--ink)}
+.panel.w2{grid-column:span 2}.panel.w3{grid-column:span 3}.panel.w4{grid-column:span 4}
+.panel svg{width:100%;height:auto;flex:1;display:block}
+.caption{background:var(--sun);border-bottom:4px solid var(--ink);padding:10px 16px;font-weight:600;font-size:clamp(19px,1.8vw,23px)}
+.bubble{position:absolute;background:var(--white);border:3px solid var(--ink);border-radius:24px;padding:10px 16px;font-size:clamp(19px,1.8vw,24px);font-weight:600;max-width:72%;line-height:1.25}
+.bubble::after{content:"";position:absolute;bottom:-14px;left:28px;border:8px solid transparent;border-top:12px solid var(--ink)}
+.panel.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.85) rotate(-2deg);opacity:0}}
+.js .panel:not(.seen){opacity:0}
+.storynote{font-size:17px;margin:14px 0 0;background:var(--white);display:inline-block;padding:4px 12px;border:3px solid var(--ink)}
+/* board game of levels */
+.game{background:var(--white);border:5px solid var(--ink);border-radius:8px;padding:clamp(18px,3vw,32px);box-shadow:8px 8px 0 var(--ink)}
+.game ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.game ol::before{content:"";position:absolute;left:8%;right:8%;top:46px;height:8px;background:repeating-linear-gradient(90deg,var(--coral) 0 18px,var(--white) 18px 26px);border:2px solid var(--ink);border-radius:8px}
+.game li{text-align:center;position:relative}
+.game button{width:92px;height:92px;border-radius:50%;border:5px solid var(--ink);background:var(--aqua);font-weight:700;font-size:28px;cursor:pointer;position:relative;z-index:1;color:var(--ink)}
+.game button[aria-pressed=true]{background:#B83A37;color:var(--white);transform:scale(1.08)}
+.game li b{display:block;font-size:19px;margin-top:8px;line-height:1.2}
+.gameinfo{margin-top:22px;background:var(--sun);border:4px solid var(--ink);border-radius:6px;padding:16px 20px;font-size:20px;min-height:96px}
+.gameinfo b{font-size:24px;display:block}
+/* trial ticket */
+.ticket{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border:5px solid var(--ink);border-radius:8px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);background:var(--white)}
+.ticket form{padding:clamp(18px,3vw,32px);display:grid;gap:12px}
+.ticket .stub{background:#B83A37;color:var(--white);padding:clamp(18px,3vw,32px);border-left:5px dashed var(--ink);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.ticket .stub b{font-size:clamp(34px,4vw,46px);line-height:1}
+.ticket .stub a{color:var(--white);font-weight:700;font-size:26px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.ticket label{display:grid;gap:4px;font-weight:600;font-size:18px}
+.ticket input,.ticket select{min-height:54px;border:3px solid var(--ink);border-radius:12px;padding:0 12px;background:#fff;font-size:19px}
+.ticket button{min-height:58px;border:4px solid var(--ink);border-radius:30px;background:var(--sun);font-weight:700;font-size:20px;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.ticket button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.tmsg{font-weight:600;font-size:18px;margin:0}
+.tmsg:empty{display:none}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.q{background:var(--white);border:4px solid var(--ink);border-radius:24px;padding:16px 18px;position:relative}
+.q::after{content:"";position:absolute;bottom:-16px;left:30px;border:9px solid transparent;border-top:13px solid var(--ink)}
+.q b{display:block;font-size:20px;margin-bottom:4px}
+.q p{margin:0;font-size:18px}
+footer{text-align:center;font-size:17px;margin-top:50px}
+@media (max-width:820px){
+  .strip{grid-template-columns:minmax(0,1fr);gap:18px}
+  .panel.w2,.panel.w3,.panel.w4{grid-column:auto}
+  .panel .bubble{position:relative;inset:auto!important;z-index:1;order:1;align-self:flex-start;margin:12px 14px 14px;max-width:calc(100% - 28px)!important}
+  .panel svg{order:2}
+  .game ol{grid-template-columns:1fr;gap:10px}
+  .game ol::before{left:44px;right:auto;top:8%;bottom:8%;width:8px;height:auto;background:repeating-linear-gradient(180deg,var(--coral) 0 18px,var(--white) 18px 26px)}
+  .game li{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:14px;text-align:left}
+  .game li b{margin:0}
+  .ticket{grid-template-columns:1fr}
+  .ticket .stub{border-left:0;border-top:5px dashed var(--ink)}
+  .qs{grid-template-columns:1fr;gap:26px}
+  .cover svg{opacity:.35}
+}
+@media (prefers-reduced-motion:reduce){.panel.pop{animation:none}.js .panel:not(.seen){opacity:1}}
+.gameinfo img{display:block;width:100%;max-width:420px;aspect-ratio:16/10;object-fit:cover;border:4px solid var(--ink);border-radius:6px;margin-top:12px}
+.poolstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px;list-style:none;margin:0;padding:0}
+.poolstrip li{border:5px solid var(--ink);border-radius:6px;background:var(--white);box-shadow:6px 6px 0 var(--ink);overflow:hidden;transform:rotate(var(--r,0deg))}
+.poolstrip li:nth-child(odd){--r:-.8deg}.poolstrip li:nth-child(even){--r:.8deg}
+.poolstrip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--aqua)}
+.poolstrip p{margin:0;background:var(--sun);border-top:4px solid var(--ink);padding:8px 14px;font-weight:600;font-size:19px}
+.poolwrap[hidden]{display:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#trial">Skip to booking a trial</a>
+<main class="book" id="main">
+  <header class="cover">
+    <span class="sample">Sample site, made-up swim school</span>
+    <h1>Splash Lane</h1>
+    <p class="sub">Swimming lessons for children. Here is how a first lesson goes.</p>
+    <p class="by">A short comic. Scroll to read.</p>
+    <svg viewBox="0 0 300 260" aria-hidden="true"><path d="M0 170 q40 -24 80 0 t80 0 t80 0 t80 0 V260 H0z" fill="#1D4E89"/><circle cx="170" cy="120" r="42" fill="#FFD166" stroke="#14213D" stroke-width="5"/><circle cx="156" cy="112" r="5" fill="#14213D"/><circle cx="184" cy="112" r="5" fill="#14213D"/><path d="M154 134 q16 14 32 0" fill="none" stroke="#14213D" stroke-width="5" stroke-linecap="round"/><path d="M130 160 q-20 -40 -50 -36 M210 160 q20 -40 50 -36" fill="none" stroke="#14213D" stroke-width="10" stroke-linecap="round"/><circle cx="90" cy="70" r="10" fill="none" stroke="#fff" stroke-width="4"/><circle cx="120" cy="44" r="6" fill="none" stroke="#fff" stroke-width="4"/></svg>
+  </header>
+
+  <div class="chapter"><h2>Part one: the first lesson</h2></div>
+  <div class="strip">
+    <figure class="panel w3" style="margin:0"><figcaption class="caption">Mira had never put her face in the water.</figcaption>
+      <svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#E8F8FB"/><rect y="130" width="300" height="70" fill="#2EC4D6"/><circle cx="110" cy="80" r="26" fill="#FFD166" stroke="#14213D" stroke-width="4"/><path d="M98 82 q4 -3 8 0 M114 82 q4 -3 8 0" stroke="#14213D" stroke-width="3" fill="none"/><path d="M100 96 q10 -6 20 0" stroke="#14213D" stroke-width="3" fill="none"/><path d="M110 106 v34 M90 120 h40" stroke="#14213D" stroke-width="8" stroke-linecap="round"/><path d="M160 60 q10 -14 20 0" stroke="#1D4E89" stroke-width="3" fill="none"/></svg>
+    </figure>
+    <figure class="panel w3" style="margin:0"><figcaption class="caption">At the pool, the coach was waiting by the steps.</figcaption>
+      <svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#E8F8FB"/><rect y="140" width="300" height="60" fill="#2EC4D6"/><path d="M40 140 h50 v-14 h-50z M40 126 h40 v-14 h-40z" fill="#fff" stroke="#14213D" stroke-width="3"/><circle cx="200" cy="64" r="22" fill="#EF6F6C" stroke="#14213D" stroke-width="4"/><path d="M200 86 v40 M200 100 l26 -26 M200 100 l-22 14" stroke="#14213D" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="90" cy="96" r="16" fill="#FFD166" stroke="#14213D" stroke-width="4"/></svg>
+      <span class="bubble" style="right:12px;top:52px">Hi Mira! We start on the steps.</span>
+    </figure>
+    <figure class="panel w2 half" style="margin:0"><figcaption class="caption">Bubbles first.</figcaption>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#2EC4D6"/><path d="M0 70 q25 -12 50 0 t50 0 t50 0 t50 0" stroke="#fff" stroke-width="4" fill="none"/><circle cx="100" cy="96" r="24" fill="#FFD166" stroke="#14213D" stroke-width="4"/><g fill="none" stroke="#fff" stroke-width="3"><circle cx="128" cy="80" r="6"/><circle cx="140" cy="58" r="9"/><circle cx="150" cy="30" r="5"/></g></svg>
+    </figure>
+    <figure class="panel w2 half" style="margin:0"><figcaption class="caption">Then kicking with a board.</figcaption>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#2EC4D6"/><rect x="30" y="80" width="80" height="26" rx="13" fill="#EF6F6C" stroke="#14213D" stroke-width="4"/><circle cx="120" cy="88" r="18" fill="#FFD166" stroke="#14213D" stroke-width="4"/><path d="M136 96 l40 10 M136 100 l36 22" stroke="#14213D" stroke-width="7" stroke-linecap="round"/><g fill="#fff"><circle cx="182" cy="106" r="5"/><circle cx="178" cy="126" r="4"/></g></svg>
+    </figure>
+    <figure class="panel w2" style="margin:0"><figcaption class="caption">A game to finish.</figcaption>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#2EC4D6"/><g stroke="#14213D" stroke-width="4"><circle cx="50" cy="120" r="14" fill="#FFD166"/><circle cx="150" cy="120" r="14" fill="#FFD166"/></g><circle cx="100" cy="70" r="20" fill="#fff" stroke="#14213D" stroke-width="4"/><path d="M84 60 q16 20 32 0" fill="none" stroke="#EF6F6C" stroke-width="4"/></svg>
+      <span class="bubble" style="left:12px;top:48px">Catch!</span>
+    </figure>
+    <figure class="panel w4" style="margin:0"><figcaption class="caption">At the end, Mira put her face in. Just for a second.</figcaption>
+      <svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#E8F8FB"/><rect y="110" width="400" height="90" fill="#2EC4D6"/><path d="M0 110 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" stroke="#fff" stroke-width="4" fill="none"/><circle cx="160" cy="112" r="24" fill="#FFD166" stroke="#14213D" stroke-width="4"/><g fill="none" stroke="#fff" stroke-width="3"><circle cx="188" cy="100" r="6"/><circle cx="198" cy="80" r="8"/></g><circle cx="290" cy="60" r="20" fill="#EF6F6C" stroke="#14213D" stroke-width="4"/><path d="M290 80 v30 M290 90 l26 -20 M290 90 l-26 -20" stroke="#14213D" stroke-width="8" stroke-linecap="round" fill="none"/></svg>
+      <span class="bubble" style="right:14px;top:26px;max-width:46%">Next week we try floating.</span>
+    </figure>
+    <figure class="panel w2" style="margin:0;background:#FFD166"><figcaption class="caption" style="background:#fff">The end of part one.</figcaption>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><text x="100" y="118" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="54" fill="#14213D">Splash!</text></svg>
+    </figure>
+  </div>
+  <p class="storynote">Mira is a made-up character. This story shows how a first lesson can go. Placeholder: tell your real lesson plan.</p>
+
+  <div class="chapter"><h2>Part two: the levels</h2></div>
+  <section class="game" aria-label="Swimming levels">
+    <ol>
+      <li><button type="button" data-l="0" aria-pressed="true" aria-label="Level 1, Water babies">1</button><b>Water babies</b></li>
+      <li><button type="button" data-l="1" aria-pressed="false" aria-label="Level 2, First splash">2</button><b>First splash</b></li>
+      <li><button type="button" data-l="2" aria-pressed="false" aria-label="Level 3, Float and kick">3</button><b>Float and kick</b></li>
+      <li><button type="button" data-l="3" aria-pressed="false" aria-label="Level 4, Front crawl">4</button><b>Front crawl</b></li>
+      <li><button type="button" data-l="4" aria-pressed="false" aria-label="Level 5, Back and breast">5</button><b>Back and breast</b></li>
+    </ol>
+    <div class="gameinfo" id="gameinfo" aria-live="polite"></div>
+  </section>
+
+  <div class="chapter"><h2>Part three: your turn</h2></div>
+  <section class="ticket" id="trial" aria-labelledby="h-t">
+    <form id="tf" novalidate>
+      <h2 id="h-t" style="margin:0;font-size:32px">Book a trial lesson</h2>
+      <label for="t-p">Your name<input id="t-p" name="parent" autocomplete="name"></label>
+      <label for="t-a">Child's age<input id="t-a" name="age" inputmode="numeric" maxlength="2"></label>
+      <label for="t-l">Level to try<select id="t-l" name="level"><option>Not sure</option><option>Water babies</option><option>First splash</option><option>Float and kick</option><option>Front crawl</option><option>Back and breast</option></select></label>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <button type="submit">Send on WhatsApp</button>
+      <p class="tmsg" id="tmsg" role="status"></p>
+    </form>
+    <div class="stub"><b>Admit one swimmer</b><span>Or call the coach</span><a href="tel:+910000000000">+91 00000 00000</a><span style="font-size:17px">Sample number. [Coach's name], placeholder. Pool address and hours: add yours.</span></div>
+  </section>
+
+  <div class="poolwrap" id="poolwrap" hidden>
+    <div class="chapter"><h2>The pool</h2></div>
+    <ul class="poolstrip" id="poolstrip"></ul>
+  </div>
+  <div class="chapter"><h2>Parents ask</h2></div>
+  <div class="qs">
+    <div class="q"><b>What age can they start?</b><p>Placeholder. Add the youngest age you teach.</p></div>
+    <div class="q"><b>Is the pool heated?</b><p>Placeholder. Say whether it is, and in which months.</p></div>
+    <div class="q"><b>What should they bring?</b><p>Swimsuit, towel, cap and a bottle of water.</p></div>
+  </div>
+  <footer>Splash Lane is a sample site for a made-up swim school.</footer>
+</main>
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const panels = document.querySelectorAll('.panel');
+  if ('IntersectionObserver' in window && !rm) {
+    const io = new IntersectionObserver(es => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('seen', 'pop'); io.unobserve(en.target); } }), { threshold: .25 });
+    panels.forEach(p => io.observe(p));
+  } else panels.forEach(p => p.classList.add('seen'));
+  const L = [
+    ['Water babies', 'With a parent in the water. Songs, splashing and getting the face wet without fear.'],
+    ['First splash', 'Getting in alone, blowing bubbles and holding the wall.'],
+    ['Float and kick', 'Floating on front and back, kicking across with a board.'],
+    ['Front crawl', 'Arms, breathing to the side and a full width without help.'],
+    ['Back and breast', 'Backstroke and breaststroke, then whole lengths.']
+  ];
+  const btns = [...document.querySelectorAll('.game button')], info = document.getElementById('gameinfo');
+  const show = k => { btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k))); info.innerHTML = ''; const b = document.createElement('b'); b.textContent = `Level ${k + 1}: ${L[k][0]}`; info.append(b, document.createTextNode(L[k][1] + ' A child moves up when they can do every skill in the level.')); document.getElementById('t-l').value = L[k][0]; };
+  btns.forEach((b, k) => b.addEventListener('click', () => show(k)));
+  show(0); document.getElementById('t-l').value = 'Not sure';
+  const f = document.getElementById('tf'), m = document.getElementById('tmsg');
+  f.addEventListener('submit', e => {
+    e.preventDefault(); if (f.elements.website.value) return;
+    if (!f.elements.parent.value.trim()) { m.textContent = 'Add your name.'; f.elements.parent.focus(); return; }
+    if (!/^\d{1,2}$/.test(f.elements.age.value.trim())) { m.textContent = "Add your child's age as a number."; f.elements.age.focus(); return; }
+    const text = `Hello Splash Lane, I would like to book a trial lesson.\nParent: ${f.elements.parent.value.trim()}\nChild's age: ${f.elements.age.value.trim()}\nLevel: ${f.elements.level.value}`;
+    try { const all = JSON.parse(localStorage.getItem('splash-trials') || '[]'); all.push({ at: new Date().toISOString(), text }); localStorage.setItem('splash-trials', JSON.stringify(all)); } catch (_) {}
+    window.open('https://wa.me/910000000000?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    m.textContent = 'WhatsApp opened with your booking. Press send there to finish.';
+  });
+})();
+</script>
+<script>
+// Photos added by the business in photos.html. Nothing shows until they add some.
+(() => {
+  const mk = (src, alt, cls) => { const i = new Image(); i.src = src; i.alt = alt || ''; if (cls) i.className = cls; i.loading = 'lazy'; i.decoding = 'async'; return i; };
+  fetch('media.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(m => { if (!m) return; const store = Array.isArray(m.store) ? m.store : [], prod = m.products || {};
+const info = document.getElementById('gameinfo');
+    const addLevelPhoto = k => { const p = prod['l' + (k + 1)]; if (p) info.appendChild(mk(p.photo, 'Photo of ' + info.querySelector('b').textContent)); };
+    document.querySelectorAll('.game button[data-l]').forEach(b => b.addEventListener('click', () => addLevelPhoto(+b.dataset.l)));
+    const cur = document.querySelector('.game button[aria-pressed="true"]'); if (cur) addLevelPhoto(+cur.dataset.l);
+    if (!store.length) return;
+    const ul = document.getElementById('poolstrip');
+    store.forEach(s => { const li = document.createElement('li'); li.appendChild(mk(s.photo, s.caption || 'Splash Lane pool')); if (s.caption) { const p = document.createElement('p'); p.textContent = s.caption; li.appendChild(p); } ul.appendChild(li); });
+    document.getElementById('poolwrap').hidden = false;
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>
