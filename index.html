@@ -11,6 +11,7 @@
 <meta property="og:description" content="Five levels, one lane at a time. Book a trial lesson for your child.">
 <meta property="og:image" content="https://jay87-jpg.github.io/splash-swim-school/img/hero.webp">
 <meta name="theme-color" content="#0B3C5D">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -18,6 +19,7 @@
 <style>
 :root{--deep:#0B3C5D;--pool:#1C7FA6;--tile:#7FD6E8;--rope:#E0393E;--foam:#F0FAFC;--ink:#14213D;--mute:#4A5D70;--line:#CFE8EF;--sun:#FFD166}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--foam);color:var(--ink);font:400 19px/1.65 Lexend,system-ui,sans-serif}
 img,svg{display:block;max-width:100%}
@@ -155,6 +157,41 @@ form button{min-height:60px;border-radius:99px;border:0;background:var(--rope);c
 .faq summary::after{content:"";width:20px;height:20px;border-radius:50%;border:5px solid var(--rope);transition:transform .25s,background-color .25s;flex:none}
 .faq details[open] summary::after{background:var(--rope)}
 .faq details p{margin:0 0 22px;color:var(--mute);max-width:62ch}
+
+/* batches board, before-lesson list, certificates, reviews */
+.board{background:var(--foam)}
+.blist{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:0;border-radius:20px;overflow:hidden;background:var(--pool)}
+.blist li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,2fr) auto;gap:16px;align-items:center;padding:18px 22px;color:#fff}
+.blist li+li{border-top:6px solid transparent;border-image:repeating-linear-gradient(90deg,var(--rope) 0 14px,#fff 14px 28px) 6}
+.blist b{font-size:20px}
+.blist .t{color:#CDEBF3}
+.blist .seats{justify-self:start;font-weight:700;background:var(--sun);color:var(--ink);padding:4px 12px;border-radius:99px;font-size:15px}
+.blist .seats.full{background:rgba(255,255,255,.2);color:#fff}
+.blist a{color:#fff;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:720px){.blist li{grid-template-columns:1fr auto;gap:6px 16px}.blist .t{grid-column:1/-1;order:3}.blist a{grid-column:1/-1;order:4}}
+.before{margin-top:34px;padding:22px 24px;border-radius:20px;background:rgba(255,255,255,.08)}
+.before h3{margin:0 0 6px;font-size:22px}
+.before ol{margin:0;padding-left:22px;color:#CDEBF3;display:grid;gap:6px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kinds span{position:relative}
+.kinds input{position:absolute;opacity:0;pointer-events:none}
+.kinds label{display:grid;place-items:center;text-align:center;min-height:60px;border-radius:14px;border:2px solid #B5D7E2;cursor:pointer;font-weight:700;padding:4px 6px;line-height:1.2}
+.kinds input:checked+label{background:var(--deep);border-color:var(--deep);color:#fff}
+.kinds input:focus-visible+label{outline:3px solid var(--rope);outline-offset:2px}
+form label[hidden]{display:none}
+form .fine{margin:0;font-size:15px;color:var(--mute)}
+.certs{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.certs li{background:var(--foam);border:2px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:600;font-size:16px}
+.facts dd a{color:inherit}
+.reviews{background:#fff}
+.bubbles{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px}
+.bubbles li{background:var(--foam);border-radius:28px 28px 28px 6px;padding:24px 26px}
+.bubbles p{margin:0 0 12px;font-size:19px}
+.bubbles b{font-size:16px}
+.bubbles span{color:var(--mute);font-size:15px}
+footer details{flex-basis:100%}
+footer summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:#fff}
+footer details p{max-width:62ch;margin:4px 0 0}
 footer{background:var(--ink);color:#B8C4D6;padding:32px 0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#fff}
@@ -240,6 +277,15 @@ footer a{color:#fff}
           <li><b>Parents can watch</b><span>From the poolside seats.</span></li>
           <li><b>Trial lesson first</b><span>See if your child enjoys it before you sign up.</span></li>
         </ul>
+        <div class="before">
+          <h3>Before every lesson</h3>
+          <ol>
+            <li>Tell the coach about any health condition, such as asthma, fits or ear trouble.</li>
+            <li>Use the toilet and take a quick shower before getting in.</li>
+            <li>Wait at the poolside until the coach calls your child.</li>
+            <li>Tell us if someone else is picking your child up.</li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
@@ -259,6 +305,14 @@ footer a{color:#fff}
     <div class="wrap"><h2 id="pw-h">The pool</h2><ul class="poolstrip" id="poolstrip"></ul></div>
   </section>
 
+  <section class="board" id="batches" aria-labelledby="bt-h" hidden>
+    <div class="wrap">
+      <h2 id="bt-h">Batches and free places</h2>
+      <p class="lede">Tap a batch to ask for a place in it.</p>
+      <ul class="blist" id="batch-list"></ul>
+    </div>
+  </section>
+
   <section class="trial" id="trial" aria-labelledby="t-h">
     <div class="wrap tgrid">
       <div>
@@ -267,16 +321,27 @@ footer a{color:#fff}
         <a class="tel" href="tel:+918688670527">+91 86886 70527</a>
         <dl class="facts">
           <div><dt>Coach</dt><dd>Vikram Naidu</dd></div>
-          <div><dt>Where</dt><dd>Kompally, Hyderabad</dd></div>
+          <div><dt>Where</dt><dd>Kompally, Hyderabad. <a id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Kompally%2C%20Hyderabad" target="_blank" rel="noopener">Open in Google Maps</a></dd></div>
           <div><dt>Lessons</dt><dd>Weekday evenings and weekend mornings, ask for times</dd></div>
+          <div id="hours" hidden><dt>Pool open</dt><dd></dd></div>
         </dl>
       </div>
       <form id="tf" novalidate>
-        <h3>Trial lesson</h3>
+        <h3 id="t-title">Trial lesson</h3>
+        <span style="font-weight:700;font-size:17px" id="t-kl">I want to</span>
+        <div class="kinds" role="radiogroup" aria-labelledby="t-kl">
+          <span><input type="radio" name="kind" id="t-k1" value="trial" checked><label for="t-k1">Book a trial</label></span>
+          <span><input type="radio" name="kind" id="t-k2" value="join"><label for="t-k2">Join a batch</label></span>
+          <span><input type="radio" name="kind" id="t-k3" value="holiday"><label for="t-k3">Holiday classes</label></span>
+        </div>
         <label for="t-p">Your name<input id="t-p" name="parent" autocomplete="name"></label>
+        <label for="t-c">Child's first name<input id="t-c" name="child" autocomplete="off"></label>
         <label for="t-a">Child's age<input id="t-a" name="age" inputmode="numeric" maxlength="2"></label>
-        <label for="t-l">Level to try<select id="t-l" name="level"><option>Not sure</option><option>Water babies</option><option>First splash</option><option>Float and kick</option><option>Front crawl</option><option>Back and breast</option></select></label>
+        <label for="t-w">Best time<select id="t-w" name="when"><option>Weekday evening</option><option>Weekend morning</option><option>Either is fine</option></select></label>
+        <label for="t-b" id="t-b-l" hidden>Batch<input id="t-b" name="batch" placeholder="Saturday 8 am, First splash"></label>
+        <label for="t-l" id="t-l-l">Level to try<select id="t-l" name="level"><option>Not sure</option><option>Water babies</option><option>First splash</option><option>Float and kick</option><option>Front crawl</option><option>Back and breast</option></select></label>
         <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <label for="t-n">Anything the coach should know (optional)<input id="t-n" name="note" placeholder="Scared of putting her face in"></label>
         <button type="submit">Send on WhatsApp</button>
         <p class="tmsg" id="tmsg" role="status"></p>
       </form>
@@ -289,8 +354,17 @@ footer a{color:#fff}
         <h2 id="co-h" style="font-size:22px;font-weight:500;letter-spacing:0;color:var(--mute);max-width:none">Who teaches your child</h2>
         <blockquote>"I start every new swimmer on the steps. Once they trust the water, the rest comes quickly."</blockquote>
         <div class="who"><span class="mono" aria-hidden="true">VN</span><div><b>Vikram Naidu</b><span>Coach, Splash Lane</span></div></div>
+        <ul class="certs" id="certs" hidden aria-label="Coach certificates"></ul>
       </div>
       <img src="img/water-s.webp" srcset="img/water-s.webp 560w, img/water.webp 1024w" sizes="(max-width:820px) 100vw, 40vw" alt="Outdoor training pool with lane ropes and numbered starting blocks" loading="lazy">
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews" aria-labelledby="rv-h" hidden>
+    <div class="wrap">
+      <h2 id="rv-h">What parents say</h2>
+      <p class="lede" id="rv-src" hidden><a href="#" target="_blank" rel="noopener">Read all reviews on Google</a></p>
+      <ul class="bubbles" id="rv-list"></ul>
     </div>
   </section>
 
@@ -305,7 +379,8 @@ footer a{color:#fff}
     </div>
   </section>
 </main>
-<footer><div class="wrap"><span>Splash Lane swim school, Kompally, Hyderabad</span><span><a href="credits.html">Photo credits</a></span></div></footer>
+<footer><div class="wrap"><span>Splash Lane swim school, Kompally, Hyderabad</span><span id="ig" hidden><a href="#" rel="noopener">Instagram</a></span><span id="gst" hidden></span><span><a href="credits.html">Photo credits</a></span>
+<details><summary>Privacy</summary><p>No ads, no tracking, no cookies. The form stays on your phone until you press send in WhatsApp. We use your and your child's details only to arrange lessons.</p></details></div></footer>
 <script>
 (() => {
   document.documentElement.classList.add('js');
@@ -342,7 +417,10 @@ footer a{color:#fff}
     e.preventDefault(); if (f.elements.website.value) return;
     if (!f.elements.parent.value.trim()) { m.textContent = 'Add your name.'; f.elements.parent.focus(); return; }
     if (!/^\d{1,2}$/.test(f.elements.age.value.trim())) { m.textContent = "Add your child's age as a number."; f.elements.age.focus(); return; }
-    const text = `Hello Splash Lane, I would like to book a trial lesson.\nParent: ${f.elements.parent.value.trim()}\nChild's age: ${f.elements.age.value.trim()}\nLevel: ${f.elements.level.value}`;
+    const kind = (f.querySelector('[name="kind"]:checked') || {}).value || 'trial';
+    const head = { trial: 'I would like to book a trial lesson.', join: 'I would like to join a batch.', holiday: 'I would like to know about holiday classes.' }[kind];
+    const ch = f.elements.child.value.trim(), nt = f.elements.note.value.trim(), bt = f.elements.batch.value.trim();
+    const text = `Hello Splash Lane, ${head}\nParent: ${f.elements.parent.value.trim()}` + (ch ? `\nChild: ${ch}` : '') + `\nChild's age: ${f.elements.age.value.trim()}\nLevel: ${f.elements.level.value}\nBest time: ${f.elements.when.value}` + (kind === 'join' && bt ? `\nBatch: ${bt}` : '') + (nt ? `\nNote: ${nt}` : '');
     try { const all = JSON.parse(localStorage.getItem('splash-trials') || '[]'); all.push({ at: new Date().toISOString(), text }); localStorage.setItem('splash-trials', JSON.stringify(all)); } catch (_) {}
     window.open('https://wa.me/918688670527?text=' + encodeURIComponent(text), '_blank', 'noopener');
     m.textContent = 'WhatsApp opened with your booking. Press send there to finish.';
@@ -362,6 +440,50 @@ footer a{color:#fff}
     const ul = document.getElementById('poolstrip');
     store.forEach(s => { const li = document.createElement('li'); li.appendChild(mk(s.photo, s.caption || 'Splash Lane pool')); if (s.caption) { const p = document.createElement('p'); p.textContent = s.caption; li.appendChild(p); } ul.appendChild(li); });
     document.getElementById('poolwrap').hidden = false;
+  }).catch(() => {});
+})();
+</script>
+<script>
+(() => {
+  // The form changes a little for each kind of request.
+  const f = document.getElementById('tf');
+  const set = k => {
+    document.getElementById('t-title').textContent = { trial: 'Trial lesson', join: 'Join a batch', holiday: 'Holiday classes' }[k];
+    document.getElementById('t-b-l').hidden = k !== 'join';
+    document.getElementById('t-l-l').firstChild.textContent = k === 'trial' ? 'Level to try' : 'Level';
+  };
+  f.querySelectorAll('[name="kind"]').forEach(r => r.addEventListener('change', () => set(r.value)));
+  window.SPLASH_JOIN = b => { const r = document.getElementById('t-k2'); r.checked = true; set('join'); f.elements.batch.value = b; };
+})();
+(() => {
+  // Business details from owner.json. Each part stays hidden until it is filled in.
+  fetch('owner.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(o => {
+    if (!o) return;
+    const $ = id => document.getElementById(id);
+    const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+    if (o.instagram) { $('ig').querySelector('a').href = o.instagram; $('ig').hidden = false; }
+    if (o.gstin) { $('gst').textContent = 'GSTIN ' + o.gstin; $('gst').hidden = false; }
+    if (o.hours) { $('hours').querySelector('dd').textContent = o.hours; $('hours').hidden = false; }
+    if (o.googleMaps) $('map').href = o.googleMaps;
+    const certs = (o.coachCertificates || []).filter(Boolean);
+    certs.forEach(c => $('certs').appendChild(el('li', '', c)));
+    if (certs.length) $('certs').hidden = false;
+    // batches: [{ "name": "First splash", "time": "Saturday 8 to 9 am", "seats": 3 }]
+    const bs = (o.batches || []).filter(b => b && b.name && b.time);
+    bs.forEach(b => {
+      const li = el('li'), full = b.seats === 0;
+      li.append(el('b', '', b.name), el('span', 't', b.time));
+      if (b.seats != null && b.seats !== '') li.appendChild(el('span', 'seats' + (full ? ' full' : ''), full ? 'Full' : b.seats + ' free'));
+      else li.appendChild(el('span'));
+      const a = el('a', '', full ? 'Join the waiting list' : 'Ask for a place'); a.href = '#trial';
+      a.addEventListener('click', () => window.SPLASH_JOIN(b.time + ', ' + b.name + (full ? ' (waiting list)' : '')));
+      li.appendChild(a); $('batch-list').appendChild(li);
+    });
+    if (bs.length) $('batches').hidden = false;
+    const rv = (o.reviews || []).filter(r => r && r.text);
+    rv.forEach(r => { const li = el('li'); li.append(el('p', '', '\u201C' + r.text + '\u201D'), el('b', '', r.name || 'Parent'), el('span', '', r.source ? ', ' + r.source : '')); $('rv-list').appendChild(li); });
+    if (o.googleReviews) { $('rv-src').querySelector('a').href = o.googleReviews; $('rv-src').hidden = false; }
+    if (rv.length || o.googleReviews) $('reviews').hidden = false;
   }).catch(() => {});
 })();
 </script>

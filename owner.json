@@ -1,0 +1,23 @@
+{
+  "_how": "Fill in what you have. Anything left empty stays hidden on the site. batches: one line per batch, seats is the number of free places (0 shows Full). Only list real coach certificates. Reviews must be real, copied word for word.",
+  "hours": "",
+  "googleMaps": "",
+  "batches": [
+    {
+      "name": "",
+      "time": "",
+      "seats": ""
+    }
+  ],
+  "coachCertificates": [],
+  "instagram": "",
+  "gstin": "",
+  "googleReviews": "",
+  "reviews": [
+    {
+      "text": "",
+      "name": "",
+      "source": "Google"
+    }
+  ]
+}
