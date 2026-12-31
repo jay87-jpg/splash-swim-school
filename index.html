@@ -135,6 +135,20 @@ section{padding:clamp(72px,10vw,124px) 0}
 .s5 .breast .pull{transform-origin:100% 50%;animation:pull 1.4s cubic-bezier(.77,0,.175,1) infinite}
 @keyframes pull{0%,100%{transform:scaleY(.25)}45%{transform:scaleY(1)}}
 .scene.paused *{animation-play-state:paused}
+/* the same swimmers, small, inside each lane; only the picked lane moves */
+.lanes .swim{display:none}
+.lanes .strip{grid-column:1/-1;display:block;position:relative;height:46px;margin:-2px 0 2px;overflow:hidden;pointer-events:none}
+.lanes .rider{position:absolute;inset:0;display:block}
+.lanes .scene.mini{position:absolute;left:0;top:0;width:auto;height:46px;aspect-ratio:auto;margin:0;border-radius:0;background:none;overflow:visible;animation:none}
+.lanes .mini .breast{animation:none}
+.lanes button .mini{opacity:.5;transition:opacity .2s ease}
+.lanes button[aria-pressed=true] .mini{opacity:1}
+.lanes button:not([aria-pressed=true]) .mini *{animation-play-state:paused}
+.lanes button[aria-pressed=true] .rider.go{animation:ride 5s linear infinite}
+@keyframes ride{from{transform:translateX(0)}to{transform:translateX(calc(100% + var(--w)))}}
+.lanes .rider .mini{left:56px}
+.lanes button[aria-pressed=true] .rider.go .mini{left:calc(var(--w) * -1)}
+
 
 
 /* first lesson comic (kept from the original) */
@@ -507,6 +521,25 @@ footer a{color:#fff}
     info.append(scene(k), p0, h, p, ul, a);
     document.dispatchEvent(new CustomEvent('level', { detail: k }));
   };
+  // Small copies of the same figures, cropped to the swimmer, one per lane.
+  const MINI = [
+    ['90 16 140 72', SCENES[0][1], 'still'],
+    ['0 16 130 72', SCENES[1][1], 'still'],
+    ['-40 34 160 46', SCENES[2][1], 'go'],
+    ['-30 24 112 50', SCENES[3][1], 'go'],
+    ['-160 26 240 50', SCENES[4][1].replace(/<path class="rope2?"[^>]*>/g, '').replace('<g class="breast">', '<g class="breast" transform="translate(-140 -62)">'), 'go']
+  ];
+  btns.forEach((b, k) => {
+    const [vb, body, mode] = MINI[k], [, , w, h] = vb.split(' ').map(Number);
+    const strip = document.createElement('span'); strip.className = 'strip'; strip.setAttribute('aria-hidden', 'true');
+    const rider = document.createElement('span'); rider.className = 'rider ' + mode;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', vb); svg.setAttribute('class', 'scene mini s' + (k + 1));
+    const px = Math.round(46 * w / h); svg.style.width = px + 'px'; rider.style.setProperty('--w', px + 'px');
+    svg.innerHTML = body.replace(/class="swimmer/g, 'class="sw');
+    rider.appendChild(svg); strip.appendChild(rider); b.appendChild(strip);
+    if (sceneIO) sceneIO.observe(svg);
+  });
   btns.forEach((b, k) => b.addEventListener('click', () => show(k)));
   show(0);
   const f = document.getElementById('tf'), m = document.getElementById('tmsg');
