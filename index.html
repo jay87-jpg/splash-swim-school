@@ -467,7 +467,7 @@ footer a{color:#fff}
     ['Front crawl', 'Arms, breathing to the side and a full width without help.', ['Front crawl arms', 'Breathe to the side', 'Swim a width alone']],
     ['Back and breast', 'Backstroke and breaststroke, then whole lengths.', ['Backstroke', 'Breaststroke', 'Swim whole lengths']]
   ];
-  // A looping side view of the pool for each level. Static pose with reduced motion.
+  // Swimmer drawings for each level, shown small in the lanes. Static pose with reduced motion.
   const POOL = `<rect class="water" x="0" y="58" width="320" height="92"/><path class="tiles" d="M0 92h320M0 124h320M40 58v92M80 58v92M120 58v92M160 58v92M200 58v92M240 58v92M280 58v92"/><path class="surf wave" d="M0 58q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0v6H0z"/>`;
   const SCENES = [
     ['A parent in the water holding a toddler, who bobs and splashes',
@@ -498,14 +498,6 @@ footer a{color:#fff}
       <rect class="skin pull" x="50" y="112" width="16" height="30" rx="8" opacity=".6"/>
       <circle class="skin" cx="62" cy="122" r="10"/><path class="cap" d="M52 120a10 10 0 0 1 20 0z"/></g>`]
   ];
-  const scene = k => {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 320 150'); svg.setAttribute('class', 'scene s' + (k + 1));
-    svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Drawing: ' + SCENES[k][0]);
-    svg.innerHTML = POOL + SCENES[k][1];
-    if (sceneIO) sceneIO.observe(svg);
-    return svg;
-  };
   // Loops stop when the panel is off screen.
   const sceneIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting))) : null;
   const btns = [...document.querySelectorAll('#lanes button')], info = document.getElementById('gameinfo');
@@ -518,7 +510,7 @@ footer a{color:#fff}
     const ul = document.createElement('ul'); L[k][2].forEach(s => { const li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
     const a = document.createElement('a'); a.className = 'btn r'; a.href = '#trial'; a.textContent = 'Book a trial for this level';
     a.addEventListener('click', () => { document.getElementById('t-l').value = L[k][0]; });
-    info.append(scene(k), p0, h, p, ul, a);
+    info.append(p0, h, p, ul, a);
     document.dispatchEvent(new CustomEvent('level', { detail: k }));
   };
   // Small copies of the same figures, cropped to the swimmer, one per lane.
