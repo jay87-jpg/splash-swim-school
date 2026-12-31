@@ -80,6 +80,62 @@ section{padding:clamp(72px,10vw,124px) 0}
 .linfo ul{margin:0 0 20px;padding-left:22px}
 .linfo img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-bottom:16px}
 @media (max-width:900px){.levels .lgrid{grid-template-columns:1fr}.linfo{position:static}}
+/* level scenes: a small side view of the pool, one loop per level */
+.scene{display:block;width:100%;height:auto;aspect-ratio:320/150;border-radius:16px;margin:0 0 18px;background:var(--foam);overflow:hidden;animation:scenein .24s cubic-bezier(.23,1,.32,1)}
+.linfo img+.scene{display:none}
+@keyframes scenein{from{opacity:0;transform:translateY(8px)}}
+.scene *{transform-box:fill-box}
+.scene .water{fill:var(--pool)}
+.scene .tiles{stroke:rgba(255,255,255,.08);stroke-width:2}
+.scene .surf{fill:var(--tile)}
+.scene .wave{animation:wave 3s linear infinite}
+@keyframes wave{to{transform:translateX(-40px)}}
+.scene .skin{fill:#fff}
+.scene .cap{fill:var(--rope)}
+.scene .cap2{fill:var(--sun)}
+.scene .board{fill:var(--sun)}
+.scene .limb{stroke:#fff;stroke-width:7;stroke-linecap:round;fill:none}
+.scene .bub{fill:none;stroke:#fff;stroke-width:2.5;opacity:0}
+.scene .drop{fill:#fff;opacity:0}
+.scene .rope{stroke:var(--rope);stroke-width:5;stroke-dasharray:10 10}
+.scene .rope2{stroke:#fff;stroke-width:5;stroke-dasharray:10 10;stroke-dashoffset:10}
+/* 1 water babies: the child bobs in the parent's hands, little splashes */
+.s1 .kid{animation:bob 2.4s cubic-bezier(.77,0,.175,1) infinite alternate}
+@keyframes bob{to{transform:translateY(7px)}}
+.s1 .drop{animation:drop 1.6s cubic-bezier(.23,1,.32,1) infinite}
+.s1 .drop:nth-of-type(2){animation-delay:.5s}.s1 .drop:nth-of-type(3){animation-delay:1s}
+@keyframes drop{0%{opacity:0;transform:translateY(6px)}30%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+/* 2 first splash: holding the wall, face dips in, bubbles rise */
+.s2 .head{animation:dip 3s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes dip{0%,20%,80%,100%{transform:none}40%,60%{transform:translateY(14px)}}
+.s2 .bub{animation:bub 3s ease-out infinite}
+.s2 .bub:nth-of-type(2){animation-delay:.25s}.s2 .bub:nth-of-type(3){animation-delay:.5s}
+@keyframes bub{0%,38%{opacity:0;transform:none}48%{opacity:1}70%{opacity:0;transform:translateY(-26px)}100%{opacity:0}}
+/* 3 float and kick: across the pool on a board, legs kicking */
+.s3 .swimmer,.s4 .swimmer,.s5 .swimmer{animation:across 8s linear -3.2s infinite}
+@keyframes across{from{transform:translateX(-120px)}to{transform:translateX(360px)}}
+.s3 .legA,.s4 .legA{transform-origin:100% 50%;animation:kick .36s ease-in-out infinite alternate}
+.s3 .legB,.s4 .legB{transform-origin:100% 50%;animation:kick .36s ease-in-out infinite alternate-reverse}
+@keyframes kick{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.s3 .drop{animation:drop .9s ease-out infinite}
+.s3 .drop:nth-of-type(2){animation-delay:.3s}
+/* 4 front crawl: arms turn over one after the other, head lifts to breathe */
+.s4 .swimmer{animation-duration:6.5s}
+.s4 .arm,.s5 .back .arm{transform-origin:50% 100%}
+.s4 .armA{animation:crawl 1.3s linear infinite}
+.s4 .armB{animation:crawl 1.3s linear infinite;animation-delay:-.65s}
+@keyframes crawl{to{transform:rotate(-360deg)}}
+.s4 .head{animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{0%,70%,100%{transform:none}80%,90%{transform:translateY(-5px) rotate(-18deg)}}
+/* 5 back and breast: two lanes, backstroke arms turn backwards, breaststroke glides in pulses */
+.s5 .back .armA{animation:crawl 1.6s linear infinite reverse}
+.s5 .back .armB{animation:crawl 1.6s linear infinite reverse;animation-delay:-.8s}
+.s5 .breast{animation:glide 7s linear -1.6s infinite}
+@keyframes glide{from{transform:translateX(-120px)}to{transform:translateX(360px)}}
+.s5 .breast .pull{transform-origin:100% 50%;animation:pull 1.4s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes pull{0%,100%{transform:scaleY(.25)}45%{transform:scaleY(1)}}
+.scene.paused *{animation-play-state:paused}
+
 
 /* first lesson comic (kept from the original) */
 .comic{background:#fff}
@@ -397,6 +453,47 @@ footer a{color:#fff}
     ['Front crawl', 'Arms, breathing to the side and a full width without help.', ['Front crawl arms', 'Breathe to the side', 'Swim a width alone']],
     ['Back and breast', 'Backstroke and breaststroke, then whole lengths.', ['Backstroke', 'Breaststroke', 'Swim whole lengths']]
   ];
+  // A looping side view of the pool for each level. Static pose with reduced motion.
+  const POOL = `<rect class="water" x="0" y="58" width="320" height="92"/><path class="tiles" d="M0 92h320M0 124h320M40 58v92M80 58v92M120 58v92M160 58v92M200 58v92M240 58v92M280 58v92"/><path class="surf wave" d="M0 58q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0v6H0z"/>`;
+  const SCENES = [
+    ['A parent in the water holding a toddler, who bobs and splashes',
+     `<g><circle class="skin" cx="122" cy="40" r="15"/><path class="cap" d="M107 38a15 15 0 0 1 30 0z"/><rect class="skin" x="100" y="54" width="46" height="60" rx="20" opacity=".55"/><path class="limb" d="M138 68q26 6 50-8"/></g>
+      <g class="kid"><rect class="skin" x="184" y="50" width="26" height="28" rx="12" opacity=".7"/><circle class="skin" cx="197" cy="38" r="12"/><path class="cap2" d="M185 36a12 12 0 0 1 24 0z"/></g>
+      <circle class="drop" cx="214" cy="54" r="3"/><circle class="drop" cx="180" cy="56" r="2.5"/><circle class="drop" cx="222" cy="58" r="2"/>`],
+    ['A child holding the pool wall, dipping their face in and blowing bubbles',
+     `<rect x="0" y="30" width="34" height="120" fill="#CFE8EF"/><path d="M0 60h34M0 90h34M0 120h34M17 30v120" stroke="#fff" stroke-width="2"/><rect x="0" y="26" width="40" height="8" rx="3" fill="#fff"/>
+      <path class="limb" d="M40 34q16 10 30 26"/><rect class="skin" x="62" y="66" width="24" height="44" rx="11" opacity=".55"/>
+      <g class="head"><circle class="skin" cx="76" cy="52" r="12"/><path class="cap" d="M64 50a12 12 0 0 1 24 0z"/></g>
+      <circle class="bub" cx="96" cy="64" r="5"/><circle class="bub" cx="104" cy="70" r="4"/><circle class="bub" cx="92" cy="72" r="3"/>`],
+    ['A child floating on their front, holding a kickboard and kicking across the pool',
+     `<g class="swimmer"><rect class="board" x="70" y="54" width="34" height="9" rx="4"/><path class="limb" d="M44 62h30"/><rect class="skin" x="8" y="58" width="42" height="14" rx="7"/>
+      <rect class="skin legA" x="-22" y="60" width="32" height="7" rx="3.5"/><rect class="skin legB" x="-22" y="64" width="32" height="7" rx="3.5"/>
+      <circle class="skin" cx="56" cy="56" r="10"/><path class="cap2" d="M46 54a10 10 0 0 1 20 0z"/>
+      <circle class="drop" cx="-28" cy="56" r="3"/><circle class="drop" cx="-20" cy="52" r="2.5"/></g>`],
+    ['A swimmer doing front crawl, arms turning over and head lifting to breathe',
+     `<g class="swimmer"><rect class="skin" x="8" y="58" width="46" height="14" rx="7"/>
+      <rect class="skin legA" x="-22" y="60" width="32" height="7" rx="3.5"/><rect class="skin legB" x="-22" y="64" width="32" height="7" rx="3.5"/>
+      <g transform="translate(50 62)"><path class="limb arm armA" d="M0 0v-30"/><path class="limb arm armB" d="M0 0v-30" opacity=".6"/></g>
+      <g class="head"><circle class="skin" cx="62" cy="60" r="10"/><path class="cap" d="M52 58a10 10 0 0 1 20 0z"/></g></g>`],
+    ['Two lanes: one swimmer doing backstroke, another doing breaststroke',
+     `<path class="rope" d="M0 104h320"/><path class="rope2" d="M0 104h320"/>
+      <g class="swimmer back"><rect class="skin" x="8" y="58" width="46" height="13" rx="6.5"/><rect class="skin" x="-20" y="61" width="30" height="7" rx="3.5"/>
+      <g transform="translate(50 62)"><path class="limb arm armA" d="M0 0v-28"/><path class="limb arm armB" d="M0 0v-28" opacity=".6"/></g>
+      <circle class="skin" cx="62" cy="60" r="10"/><path class="cap2" d="M52 62a10 10 0 0 0 20 0z"/></g>
+      <g class="breast"><rect class="skin" x="8" y="120" width="44" height="13" rx="6.5"/><path class="limb" d="M10 126l-22-8M10 128l-22 8"/>
+      <rect class="skin pull" x="50" y="112" width="16" height="30" rx="8" opacity=".6"/>
+      <circle class="skin" cx="62" cy="122" r="10"/><path class="cap" d="M52 120a10 10 0 0 1 20 0z"/></g>`]
+  ];
+  const scene = k => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 320 150'); svg.setAttribute('class', 'scene s' + (k + 1));
+    svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Drawing: ' + SCENES[k][0]);
+    svg.innerHTML = POOL + SCENES[k][1];
+    if (sceneIO) sceneIO.observe(svg);
+    return svg;
+  };
+  // Loops stop when the panel is off screen.
+  const sceneIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting))) : null;
   const btns = [...document.querySelectorAll('#lanes button')], info = document.getElementById('gameinfo');
   const show = k => {
     btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k)));
@@ -407,7 +504,7 @@ footer a{color:#fff}
     const ul = document.createElement('ul'); L[k][2].forEach(s => { const li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
     const a = document.createElement('a'); a.className = 'btn r'; a.href = '#trial'; a.textContent = 'Book a trial for this level';
     a.addEventListener('click', () => { document.getElementById('t-l').value = L[k][0]; });
-    info.append(p0, h, p, ul, a);
+    info.append(scene(k), p0, h, p, ul, a);
     document.dispatchEvent(new CustomEvent('level', { detail: k }));
   };
   btns.forEach((b, k) => b.addEventListener('click', () => show(k)));
