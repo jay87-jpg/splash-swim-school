@@ -266,7 +266,16 @@ footer{background:var(--ink);color:#B8C4D6;padding:32px 0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .panel:not(.seen){opacity:1}}
+
+/* motion round 2: a ripple where you tap a lane, the packing list drops into the bag, safety points float up */
+.lanes button{overflow:hidden}
+.ripple{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid rgba(255,255,255,.7);pointer-events:none}
+.anim .bring li{opacity:0;transform:translateY(-14px);transition:opacity .4s cubic-bezier(.23,1,.32,1),transform .5s cubic-bezier(.34,1.4,.64,1)}
+.anim .bring ul.vis li{opacity:1;transform:none}
+.anim .safe .sgrid>div>ul li{opacity:0;transform:translateY(16px);transition:opacity .5s cubic-bezier(.23,1,.32,1),transform .5s cubic-bezier(.23,1,.32,1)}
+.anim .safe .sgrid>div>ul.vis li{opacity:1;transform:none}
 </style>
+<script>(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('anim')})();</script>
 </head>
 <body>
 <a class="skip" href="#trial">Skip to booking a trial</a>
@@ -608,6 +617,14 @@ footer a{color:#fff}
     if (rv.length || o.googleReviews) $('reviews').hidden = false;
   }).catch(() => {});
 })();
+</script>
+<script>
+(()=>{// Ripple from the tap point on a lane.
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('#lanes button').forEach(b=>b.addEventListener('pointerdown',e=>{if(rm)return;const r=b.getBoundingClientRect(),d=document.createElement('span');d.className='ripple';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';b.appendChild(d);d.animate([{transform:'scale(.3)',opacity:1},{transform:'scale(5)',opacity:0}],{duration:650,easing:'cubic-bezier(.23,1,.32,1)'}).onfinish=()=>d.remove()}));
+const h=document.documentElement;if(!h.classList.contains('anim'))return;const seen=(els,o)=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),o||{threshold:.2});els.forEach(el=>io.observe(el))};
+const pack=document.querySelector('.bring ul'),safe=document.querySelector('.safe .sgrid>div>ul');
+[...pack.children].forEach((li,i)=>li.style.transitionDelay=i*80+'ms');[...safe.children].forEach((li,i)=>li.style.transitionDelay=i*110+'ms');seen([pack,safe]);})();
 </script>
 </body>
 </html>
