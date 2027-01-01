@@ -164,6 +164,50 @@ section{padding:clamp(72px,10vw,124px) 0}
 @keyframes pop{from{transform:scale(.88) rotate(-2deg);opacity:0}}
 .js .panel:not(.seen){opacity:0}
 .panel svg text{font-family:Lexend,sans-serif!important}
+/* comic motion: each panel keeps moving after it pops in */
+.panel svg *{transform-box:fill-box}
+.panel.seen .cw{transform-box:view-box;animation:cwave 2.6s linear infinite}
+@keyframes cwave{to{transform:translateX(-50px)}}
+.panel.seen .c-sway{transform-origin:50% 100%;animation:csway 2.8s ease-in-out infinite alternate}
+@keyframes csway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.panel.seen .c-blink{transform-origin:50% 50%;animation:cblink 4s infinite}
+@keyframes cblink{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
+.panel.seen .c-worry{animation:cworry 1.2s ease-in-out infinite}
+@keyframes cworry{0%,100%{transform:none;opacity:1}50%{transform:translate(3px,-4px) rotate(8deg);opacity:.6}}
+.panel.seen .c-wave{transform-origin:0% 100%;animation:cwaveArm .5s ease-in-out infinite alternate}
+@keyframes cwaveArm{from{transform:rotate(-18deg)}to{transform:rotate(14deg)}}
+.panel.seen .c-peek{animation:cpeek 2.4s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes cpeek{0%,100%{transform:translateY(8px)}40%,70%{transform:translateY(-4px)}}
+.panel.seen .c-dip{animation:cdip 3s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes cdip{0%,15%,85%,100%{transform:none}35%,65%{transform:translateY(14px)}}
+.panel.seen .c-bubs circle,.panel.seen .c-bubs2 circle{opacity:0;animation:cbub 3s ease-out infinite}
+.panel.seen .c-bubs circle:nth-child(2),.panel.seen .c-bubs2 circle:nth-child(2){animation-delay:.3s}
+.panel.seen .c-bubs circle:nth-child(3),.panel.seen .c-bubs2 circle:nth-child(3){animation-delay:.6s}
+@keyframes cbub{0%,30%{opacity:0;transform:none}40%{opacity:1}85%{opacity:0;transform:translate(10px,-70px)}100%{opacity:0}}
+.panel.seen .c-glide{animation:cglide 3s ease-in-out infinite alternate}
+@keyframes cglide{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+.panel.seen .c-legA{transform-origin:0% 0%;animation:ckick .32s ease-in-out infinite alternate}
+.panel.seen .c-legB{transform-origin:0% 0%;animation:ckick .32s ease-in-out infinite alternate-reverse}
+@keyframes ckick{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.panel.seen .c-splash circle{animation:csplash .64s ease-out infinite}
+.panel.seen .c-splash circle:nth-child(2){animation-delay:.32s}
+@keyframes csplash{0%{opacity:0;transform:none}30%{opacity:1}100%{opacity:0;transform:translate(10px,-10px)}}
+.panel.seen .c-ball{animation:cball 2.4s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes cball{0%{transform:translate(-42px,36px) rotate(-40deg)}50%{transform:translate(0,-14px) rotate(0)}100%{transform:translate(42px,36px) rotate(40deg)}}
+.panel.seen .c-kidA{animation:ckid 2.4s ease-in-out infinite alternate}
+.panel.seen .c-kidB{animation:ckid 2.4s ease-in-out infinite alternate-reverse}
+@keyframes ckid{from{transform:translateY(-8px)}to{transform:translateY(2px)}}
+.panel.seen .c-duck{animation:cduck 3.4s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes cduck{0%,20%,75%,100%{transform:none}40%,60%{transform:translateY(34px)}}
+.panel.seen .c-cheer{transform-origin:50% 100%;animation:ccheer .6s cubic-bezier(.77,0,.175,1) infinite alternate}
+@keyframes ccheer{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+.panel.seen .c-word{transform-origin:50% 60%;animation:cword 1.8s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes cword{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.08)}}
+.panel.seen .c-drops circle{opacity:0;animation:cdrop 1.8s ease-out infinite}
+.panel.seen .c-drops circle:nth-child(2){animation-delay:.45s}.panel.seen .c-drops circle:nth-child(3){animation-delay:.9s}.panel.seen .c-drops circle:nth-child(4){animation-delay:1.35s}
+@keyframes cdrop{0%{opacity:0;transform:translateY(10px)}30%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
+.comic.away .panel *{animation-play-state:paused!important}
+
 .storynote{margin:24px 0 0;color:var(--mute);font-size:16px}
 @media (max-width:760px){.strip{grid-template-columns:minmax(0,1fr);gap:18px}.panel.w2,.panel.w3,.panel.w4{grid-column:auto}.panel .bubble{position:relative;inset:auto!important;z-index:1;order:1;align-self:flex-start;margin:12px 14px 14px;max-width:calc(100% - 28px)!important}.panel svg{order:2}}
 
@@ -274,6 +318,19 @@ footer a{color:#fff}
 .anim .bring ul.vis li{opacity:1;transform:none}
 .anim .safe .sgrid>div>ul li{opacity:0;transform:translateY(16px);transition:opacity .5s cubic-bezier(.23,1,.32,1),transform .5s cubic-bezier(.23,1,.32,1)}
 .anim .safe .sgrid>div>ul.vis li{opacity:1;transform:none}
+
+/* hero motion: light ripples on the water, the lane rope runs */
+.hero .bg img{animation:tide 20s ease-in-out infinite alternate}
+@keyframes tide{to{transform:scale(1.06) translateX(-1.5%)}}
+.hero .caustics{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
+.hero .caustics i{position:absolute;inset:-20%;background:radial-gradient(closest-side,rgba(127,214,232,.5),transparent) 0 0/180px 120px,radial-gradient(closest-side,rgba(255,255,255,.35),transparent) 90px 60px/220px 150px;opacity:.5;animation:shimmer 9s ease-in-out infinite alternate}
+.hero .caustics i:nth-child(2){background-size:240px 160px,150px 100px;opacity:.35;animation-duration:13s;animation-direction:alternate-reverse}
+@keyframes shimmer{from{transform:translate(0,0) rotate(0)}to{transform:translate(60px,-30px) rotate(4deg)}}
+.hero .rope{overflow:hidden;background:none}
+.hero .rope::before{content:"";position:absolute;top:0;bottom:0;left:0;right:-36px;background:repeating-linear-gradient(90deg,var(--rope) 0 18px,#fff 18px 36px);animation:ropeRun 1.6s linear infinite}
+@keyframes ropeRun{to{transform:translateX(-36px)}}
+
+.hero.rest,.hero.rest *,.hero.rest *::before,.hero.rest *::after{animation-play-state:paused!important}
 </style>
 <script>(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('anim')})();</script>
 </head>
@@ -281,6 +338,7 @@ footer a{color:#fff}
 <a class="skip" href="#trial">Skip to booking a trial</a>
 <header class="hero">
   <div class="bg"><img src="img/hero.webp" srcset="img/hero-s.webp 560w, img/hero.webp 1024w" sizes="100vw" alt="" fetchpriority="high"></div>
+  <div class="caustics" aria-hidden="true"><i></i><i></i></div>
   <div class="top">
     <a class="logo" href="#">Splash Lane</a>
     <nav aria-label="Main"><a href="#levels">Levels</a><a href="#lesson">First lesson</a><a href="#faq">Parents ask</a><a class="c" href="#trial">Book a trial</a></nav>
@@ -316,28 +374,28 @@ footer a{color:#fff}
       <p class="lede">A short comic about Mira, who had never put her face in the water.</p>
       <div class="strip">
     <figure class="panel w3" style="margin:0"><figcaption class="caption">Mira had never put her face in the water.</figcaption>
-      <svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#E8F8FB"/><rect y="130" width="300" height="70" fill="#2EC4D6"/><circle cx="110" cy="80" r="26" fill="#FFD166" stroke="#14213D" stroke-width="4"/><path d="M98 82 q4 -3 8 0 M114 82 q4 -3 8 0" stroke="#14213D" stroke-width="3" fill="none"/><path d="M100 96 q10 -6 20 0" stroke="#14213D" stroke-width="3" fill="none"/><path d="M110 106 v34 M90 120 h40" stroke="#14213D" stroke-width="8" stroke-linecap="round"/><path d="M160 60 q10 -14 20 0" stroke="#1D4E89" stroke-width="3" fill="none"/></svg>
+      <svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#E8F8FB"/><rect y="130" width="300" height="70" fill="#2EC4D6"/><path class="cw" d="M0 132 q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><g class="c-sway"><circle cx="110" cy="80" r="26" fill="#FFD166" stroke="#14213D" stroke-width="4"/><path class="c-blink" d="M98 82 q4 -3 8 0 M114 82 q4 -3 8 0" stroke="#14213D" stroke-width="3" fill="none"/><path d="M100 96 q10 -6 20 0" stroke="#14213D" stroke-width="3" fill="none"/><path d="M110 106 v34 M90 120 h40" stroke="#14213D" stroke-width="8" stroke-linecap="round"/></g><path class="c-worry" d="M160 60 q10 -14 20 0" stroke="#1D4E89" stroke-width="3" fill="none"/></svg>
     </figure>
     <figure class="panel w3" style="margin:0"><figcaption class="caption">At the pool, the coach was waiting by the steps.</figcaption>
-      <svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#E8F8FB"/><rect y="140" width="300" height="60" fill="#2EC4D6"/><path d="M40 140 h50 v-14 h-50z M40 126 h40 v-14 h-40z" fill="#fff" stroke="#14213D" stroke-width="3"/><circle cx="200" cy="64" r="22" fill="#EF6F6C" stroke="#14213D" stroke-width="4"/><path d="M200 86 v40 M200 100 l26 -26 M200 100 l-22 14" stroke="#14213D" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="90" cy="96" r="16" fill="#FFD166" stroke="#14213D" stroke-width="4"/></svg>
+      <svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#E8F8FB"/><rect y="140" width="300" height="60" fill="#2EC4D6"/><path class="cw" d="M0 142 q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><path d="M40 140 h50 v-14 h-50z M40 126 h40 v-14 h-40z" fill="#fff" stroke="#14213D" stroke-width="3"/><circle cx="200" cy="64" r="22" fill="#EF6F6C" stroke="#14213D" stroke-width="4"/><path d="M200 86 v40 M200 100 l-22 14" stroke="#14213D" stroke-width="8" stroke-linecap="round" fill="none"/><path class="c-wave" d="M200 100 l26 -26" stroke="#14213D" stroke-width="8" stroke-linecap="round" fill="none"/><circle class="c-peek" cx="90" cy="96" r="16" fill="#FFD166" stroke="#14213D" stroke-width="4"/></svg>
       <span class="bubble" style="right:12px;top:52px">Hi Mira! We start on the steps.</span>
     </figure>
     <figure class="panel w2 half" style="margin:0"><figcaption class="caption">Bubbles first.</figcaption>
-      <svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#2EC4D6"/><path d="M0 70 q25 -12 50 0 t50 0 t50 0 t50 0" stroke="#fff" stroke-width="4" fill="none"/><circle cx="100" cy="96" r="24" fill="#FFD166" stroke="#14213D" stroke-width="4"/><g fill="none" stroke="#fff" stroke-width="3"><circle cx="128" cy="80" r="6"/><circle cx="140" cy="58" r="9"/><circle cx="150" cy="30" r="5"/></g></svg>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#2EC4D6"/><path class="cw" d="M0 70 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0" stroke="#fff" stroke-width="4" fill="none"/><circle class="c-dip" cx="100" cy="96" r="24" fill="#FFD166" stroke="#14213D" stroke-width="4"/><g class="c-bubs" fill="none" stroke="#fff" stroke-width="3"><circle cx="128" cy="80" r="6"/><circle cx="136" cy="80" r="9"/><circle cx="124" cy="82" r="5"/></g></svg>
     </figure>
     <figure class="panel w2 half" style="margin:0"><figcaption class="caption">Then kicking with a board.</figcaption>
-      <svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#2EC4D6"/><rect x="30" y="80" width="80" height="26" rx="13" fill="#EF6F6C" stroke="#14213D" stroke-width="4"/><circle cx="120" cy="88" r="18" fill="#FFD166" stroke="#14213D" stroke-width="4"/><path d="M136 96 l40 10 M136 100 l36 22" stroke="#14213D" stroke-width="7" stroke-linecap="round"/><g fill="#fff"><circle cx="182" cy="106" r="5"/><circle cx="178" cy="126" r="4"/></g></svg>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#2EC4D6"/><g class="c-glide"><rect x="30" y="80" width="80" height="26" rx="13" fill="#EF6F6C" stroke="#14213D" stroke-width="4"/><circle cx="120" cy="88" r="18" fill="#FFD166" stroke="#14213D" stroke-width="4"/><path class="c-legA" d="M136 96 l40 10" stroke="#14213D" stroke-width="7" stroke-linecap="round"/><path class="c-legB" d="M136 100 l36 22" stroke="#14213D" stroke-width="7" stroke-linecap="round"/><g class="c-splash" fill="#fff"><circle cx="182" cy="106" r="5"/><circle cx="178" cy="126" r="4"/></g></g></svg>
     </figure>
     <figure class="panel w2" style="margin:0"><figcaption class="caption">A game to finish.</figcaption>
-      <svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#2EC4D6"/><g stroke="#14213D" stroke-width="4"><circle cx="50" cy="120" r="14" fill="#FFD166"/><circle cx="150" cy="120" r="14" fill="#FFD166"/></g><circle cx="100" cy="70" r="20" fill="#fff" stroke="#14213D" stroke-width="4"/><path d="M84 60 q16 20 32 0" fill="none" stroke="#EF6F6C" stroke-width="4"/></svg>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#2EC4D6"/><g stroke="#14213D" stroke-width="4"><circle class="c-kidA" cx="50" cy="120" r="14" fill="#FFD166"/><circle class="c-kidB" cx="150" cy="120" r="14" fill="#FFD166"/></g><g class="c-ball"><circle cx="100" cy="70" r="20" fill="#fff" stroke="#14213D" stroke-width="4"/><path d="M84 60 q16 20 32 0" fill="none" stroke="#EF6F6C" stroke-width="4"/></g></svg>
       <span class="bubble" style="left:12px;top:48px">Catch!</span>
     </figure>
     <figure class="panel w4" style="margin:0"><figcaption class="caption">At the end, Mira put her face in. Just for a second.</figcaption>
-      <svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#E8F8FB"/><rect y="110" width="400" height="90" fill="#2EC4D6"/><path d="M0 110 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" stroke="#fff" stroke-width="4" fill="none"/><circle cx="160" cy="112" r="24" fill="#FFD166" stroke="#14213D" stroke-width="4"/><g fill="none" stroke="#fff" stroke-width="3"><circle cx="188" cy="100" r="6"/><circle cx="198" cy="80" r="8"/></g><circle cx="290" cy="60" r="20" fill="#EF6F6C" stroke="#14213D" stroke-width="4"/><path d="M290 80 v30 M290 90 l26 -20 M290 90 l-26 -20" stroke="#14213D" stroke-width="8" stroke-linecap="round" fill="none"/></svg>
+      <svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#E8F8FB"/><rect y="110" width="400" height="90" fill="#2EC4D6"/><circle class="c-duck" cx="160" cy="112" r="24" fill="#FFD166" stroke="#14213D" stroke-width="4"/><rect y="118" width="400" height="82" fill="#2EC4D6"/><path class="cw" d="M0 112 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" stroke="#fff" stroke-width="4" fill="none"/><g class="c-bubs2" fill="none" stroke="#fff" stroke-width="3"><circle cx="176" cy="120" r="6"/><circle cx="168" cy="122" r="8"/><circle cx="184" cy="124" r="5"/></g><g class="c-cheer"><circle cx="290" cy="60" r="20" fill="#EF6F6C" stroke="#14213D" stroke-width="4"/><path d="M290 80 v30 M290 90 l26 -20 M290 90 l-26 -20" stroke="#14213D" stroke-width="8" stroke-linecap="round" fill="none"/></g></svg>
       <span class="bubble" style="right:14px;top:72px;max-width:46%">Next week we try floating.</span>
     </figure>
     <figure class="panel w2" style="margin:0;background:#FFD166"><figcaption class="caption" style="background:#fff">The end of part one.</figcaption>
-      <svg viewBox="0 0 200 200" aria-hidden="true"><text x="100" y="118" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="44" fill="#14213D">Splash!</text></svg>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><text class="c-word" x="100" y="118" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="44" fill="#14213D">Splash!</text><g class="c-drops" fill="#2EC4D6"><circle cx="40" cy="140" r="6"/><circle cx="160" cy="140" r="6"/><circle cx="70" cy="60" r="4"/><circle cx="135" cy="58" r="5"/></g></svg>
     </figure>
   </div>
       <p class="storynote">Mira is a made-up character. The comic shows how a first lesson can go.</p>
@@ -626,5 +684,8 @@ const h=document.documentElement;if(!h.classList.contains('anim'))return;const s
 const pack=document.querySelector('.bring ul'),safe=document.querySelector('.safe .sgrid>div>ul');
 [...pack.children].forEach((li,i)=>li.style.transitionDelay=i*80+'ms');[...safe.children].forEach((li,i)=>li.style.transitionDelay=i*110+'ms');seen([pack,safe]);})();
 </script>
+<script>
+(()=>{const h=document.querySelector('.hero');if(!h||!('IntersectionObserver' in window))return;new IntersectionObserver(([e])=>h.classList.toggle('rest',!e.isIntersecting)).observe(h)})();</script>
+<script>(()=>{const c=document.querySelector('.comic');if(c&&'IntersectionObserver' in window)new IntersectionObserver(([e])=>c.classList.toggle('away',!e.isIntersecting)).observe(c)})();</script>
 </body>
 </html>
